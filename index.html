@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width,
+     initial-scale=1.0">
+     <title>PrimeNest Properties</title>
+     <meta name="description" content="Find beautiful and affordable
+       homes in Kiambu, Ruiru and Thika with PrimeNest Properties.
+       Explore properties and get in touch with us today.">
+       <meta name="theme-color" content="#142B40">
+       <meta property="og:title" content="PrimeNest Properties | Find
+       Your Dream Home">
+       <meta property="og:description" content="Explore beautiful and affordable
+       homes in Kiambu, Ruiru and Thika, Kenya.">
+       <meta property="og:type" content="Website">
+       <meta property="og:image" content="favicon.png">
+     <link rel="icon" type="image/png" href="favicon.png">
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loader">
+        <h1>PrimeNest</h1>
+        <p>Finding Your Dream Home...</p>
+    </div>
+<header>
+    <div class="logo-box">
+        <img src="favicon.png" alt="PrimeNest Logo">
+         <h2>PrimeNest</h2>
+    </div>
+    <button id="menu-toggle" class="menu-toggle">☰</button>
+    <nav id="nav_menu">
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <a href="#properties" class="get-started-btn">Get Started</a>
+
+</header>
+<section class="hero" id="home">
+    <h1> Find Your Dream Home</h1>
+    <p>Discover beautiful properties in Kiambu,
+        Ruiru and Thika.
+    </p>
+    <a href="#properties" class="hero-btn">
+      Explore Properties
+     </a>
+</section>
+<section class="properties" id="properties">
+    <div class="property-search">
+        <select id="location-filter">
+            <option value="">Select Location</option>
+            <option value="Kiambu">Kiambu</option>
+            <option value="Ruiru">Ruiru</option>
+            <option value="Thika">Thika</option>
+        </select>
+        <select id="type-filter">
+            <option value="">Select Property Type</option>
+            <option value="Apartment">Apartment</option>
+            <option value="House">House</option>
+            <option value="Land">Land</option>
+        </select>
+        <select id="price-filter">
+          <option value="">Select Price Range</option>
+          <option value="below10">Below Ksh 10 Million</option>
+          <option value="10to20">Ksh 10-20 Million</option>
+          <option value="above20">Above Ksh 20 Million</option>
+        </select>
+        <btn onclick="filterProperties()">Search Properties</btn>
+        <btn onclick="clearFilters()">Clear Filters</btn>
+    </div>
+    <h2>Featured Properties</h2>
+    <p>Explore our available properties</p>
+    <div class="property-container">
+    <div class="property-card" data-location="Kiambu"
+    data-type="House" data-price="8500000">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+        alt="Modern house in Kiambu"
+        loading="lazy">
+        <div class="property-info">
+            <span class="property-label">HOUSE FOR SALE</span>
+            <h3>Beautiful Home<br> in Kiambu</h3>
+            <p style="color: navy;">3 Bedrooms | 2 Bathrooms</p>
+            <p style="color: navy;">📍 Kiambu</p>
+            <h4>Ksh 8,500,000</h4>
+            <btn onclick="openProperty()">View Property</btn>
+
+        </div>
+    </div>
+    <div class="property-card" data-location="Ruiru"
+    data-type="House" data-price="12000000">
+       
+       <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+     alt="Modern house in Ruiru" 
+     loading="lazy">
+        <div class="property-info">
+            <span class="property-label">HOUSE FOR SALE</span>
+            <h3>Modern Home<br> in Ruiru</h3>
+            <p style="color: navy;">4 Bedrooms | 3 Bathrooms</p>
+            <p style="color: navy;">📍 Ruiru</p>
+            <h4>Ksh 12,000,000</h4>
+            <btn onclick="openProperty('ruiru')">View Property</btn>
+        </div>
+    </div>
+    <div class="property-card" data-location="Thika"
+    data-type="House" data-price="6500000">
+   <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
+     alt="Beautiful house in Thika"
+     loading="lazy">
+    <div class="property-info">
+        <span class="property-label">HOUSE FOR SALE</span>
+         <h3>Beautiful House<br> in Thika</h3>
+         <p style="color: navy;">3 Bedrooms | 2 Bathrooms</p>
+         <p style="color: navy;">📍 Thika</p>
+         <h4>Ksh 6,500,000</h4>
+         <btn onclick="openProperty('thika')">View Property</btn>
+    </div>
+    </div>
+    <p id="no-results" style="display: none; text-align: center;
+    color: #142B40; font-weight:bold;">Sorry, no properties match your search.Please try
+     different filters.</p>
+    </div>
+</section>
+<div id="property-modal" onclick="closeProperty()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span onclick="closeProperty()"
+        class="modal-close-btn">&times;</span>
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+     alt="Beautiful home in Kiambu"
+     class="modal-image"
+     id="modal-image">
+        <h2 id="modal-title">Beautiful Home in Kiambu</h2>
+        <p id="modal-location">Location: Kiambu</p>
+        <h3 id="modal-price">Ksh 8,500,000</h3>
+        <a href="https://wa.me/254727030328"
+   target="_blank"
+   class="modal-contact-btn">
+    Enquire on WhatsApp
+</a>
+    </div>
+</div>
+<section class="property-enquiry">
+    <h2>Found a Property you Love?</h2>
+    <p>Get in touch with us today and let us help you Find
+        your dream home.</p>
+        <a href="#contact">Enquire Now</a>
+        
+</section>
+<section class="about" id="about">
+    <h2>About PrimeNest</h2>
+    <p> Welcome to PrimeNest Properties! We help you find beautiful
+        and affordable homes in Kiambu, Ruiru and Thika.
+        We are committed to helping you find a place 
+        you can proudly call home.
+    </p>
+    <ul>
+        <li>Affordable homes for different budgets</li>
+        <li>Properties in Kiambu, Ruiru and Thika</li>
+        <li>Guidance to help you find your dream home</li>
+    </ul>
+    
+    
+</section>
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Ready to find your dream home?</p>
+    <p>Get in touch with PrimeNest Properties today.</p>
+     <form 
+     action="https://formspree.io/f/mkjbgkpj"
+      method="POST">
+        <input type="hidden" name="subject"value="New PrimeNest Website Enquiry">
+        <input type="text" name="name"
+                placeholder="Your Full Name" required>
+        <input type="tel" name="phone"
+                placeholder="Your Phone Number" required>
+        <input type="email" name="email"
+                placeholder="Your Email Address" required>
+        <textarea name="message"
+                placeholder="Your Message" required></textarea> 
+        <button type="submit">Send Message</button>
+      
+    </form>
+    <a href="https://wa.me/254727030328"
+       target="_blank">
+       Chat With Us on WhatsApp
+    </a>
+
+</section>
+<footer class="main=footer">
+    <div class="footer-container">
+        <div class="footer-section">
+             <h3>PRIMENEST</h3>
+             <P>Your trusted partner in finding the perfect home.</P>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#properties">Properties</a>
+            <a  href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>Phone: +254 727030328</p>
+            <p>Email: primenestproperties@gmail.com</p>
+            <p>📍 Kiambu, Kenya</p>
+        </div>
+    </div>
+    <div class="footer-section">
+    <p>© <span id="year"></span> PrimeNest Properties. All Rights Reserved.</p>
+    </div>
+</footer>
+<script src="./script.js"></script>
+<a href="https://wa.me/254727030328"
+class="floating-whatsapp"
+target="_blank"
+rel="noopener">
+WhatsApp
+</a>
+<btn id="backToTop" onclick="scrollToTop()">↑</btn>
+
+</body>
+</html>
